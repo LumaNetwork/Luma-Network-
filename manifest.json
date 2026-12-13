@@ -1,0 +1,16 @@
+{
+  "name": "LUMA NETWORK - La monnaie qui brille",
+  "short_name": "LUMA",
+  "description": "La monnaie qui brille pour tout le monde",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f3d2e",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    {
+      "src": "IMG-20261213-WA5050.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
