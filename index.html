@@ -29,8 +29,6 @@ label{font-size:13px;font-weight:bold;color:#333}
 .small{font-size:13px;color:#555;text-align:center}
 .info{background:#FFF8DC;border:1px solid #FFD700;border-radius:12px;padding:12px;color:#000;font-size:14px}
 .stat{display:flex;justify-content:space-between;background:#f2f2f2;padding:12px;border-radius:10px;margin:8px 0;color:#000;font-weight:bold}
-
-/* CERCLE MINER QUI TOURNE */
 .mine-zone{text-align:center;padding:10px}
 .circle{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#FFD700,#FFA500);display:flex;flex-direction:column;justify-content:center;align-items:center;margin:15px auto;box-shadow:0 0 30px #FFD700;cursor:pointer;border:5px solid #fff}
 .circle.mining{animation:spin 2s linear infinite}
@@ -39,8 +37,6 @@ label{font-size:13px;font-weight:bold;color:#333}
 .circle-sub{font-size:13px;color:#000;font-weight:bold}
 .timer{font-size:20px;font-weight:bold;color:#0f3d2e;text-align:center;margin:10px 0}
 .balance-big{font-size:38px;font-weight:bold;color:#0f3d2e;text-align:center}
-
-/* PUBLICITES ANIMEES QUI DEFILENT */
 .pub-container{overflow:hidden;border-radius:15px;margin:12px 0}
 .pub-track{display:flex;animation:defile 12s linear infinite;width:300%}
 .pub{width:33.33%;padding:16px;text-align:center;font-weight:bold;font-size:15px;color:#000}
@@ -49,8 +45,6 @@ label{font-size:13px;font-weight:bold;color:#333}
 .pub3{background:#0f3d2e;color:#fff}
 @keyframes defile{0%{transform:translateX(0)}33%{transform:translateX(-33.33%)}66%{transform:translateX(-66.66%)}100%{transform:translateX(0)}}
 .pub-dots{text-align:center;font-size:12px;color:#FFD700}
-
-/* PAGE INSCRIPTION PLEIN ECRAN */
 #page-inscription{background:#0f3d2e;min-height:100vh;padding:20px 15px;text-align:center}
 .ins-box{background:#fff;color:#222;border-radius:20px;padding:20px;margin-top:15px;text-align:left}
 .navbar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:2px solid #FFD700;z-index:100}
@@ -63,13 +57,12 @@ label{font-size:13px;font-weight:bold;color:#333}
 </head>
 <body>
 
-<!-- ============ PAGE INSCRIPTION - C'EST ELLE QUI S'AFFICHE D'ABORD ============ -->
+<!-- ============ PAGE INSCRIPTION - S'AFFICHE D'ABORD ============ -->
 <div id="page-inscription">
   <img src="IMG-20261213-WA5050.jpg" style="width:130px;border-radius:20px;box-shadow:0 0 25px gold">
   <h1>LUMA NETWORK</h1>
   <div class="slogan">La monnaie qui brille ✨</div>
   <span class="badge">INSCRIPTION GRATUITE • 10 LUMA / JOUR</span>
-
   <div class="ins-box">
     <h3 style="text-align:center;color:#0f3d2e">👤 CRÉER VOTRE COMPTE</h3>
     <label>Nom *</label><input id="nom" placeholder="Ex: DOSSOU">
@@ -96,8 +89,6 @@ label{font-size:13px;font-weight:bold;color:#333}
   <div class="card">
     <div style="text-align:center;color:#0f3d2e;font-weight:bold">Ton Solde</div>
     <div class="balance-big" id="solde">0.00 LUMA</div>
-
-    <!-- BOUTON MINER QUI TOURNE -->
     <div class="mine-zone">
       <div class="circle" id="cercleMiner" onclick="miner()">
         <div class="circle-text">☀️</div>
@@ -108,8 +99,6 @@ label{font-size:13px;font-weight:bold;color:#333}
       <p class="small">Minage toutes les 24 heures</p>
     </div>
   </div>
-
-  <!-- PUBLICITES ANIMEES -->
   <div class="pub-container">
     <div class="pub-track">
       <div class="pub pub1">🌞 LUMA NETWORK<br>La monnaie qui brille<br>10 LUMA / jour GRATUIT</div>
@@ -118,7 +107,6 @@ label{font-size:13px;font-weight:bold;color:#333}
     </div>
   </div>
   <div class="pub-dots">● ● ● &nbsp; LUMA NETWORK</div>
-
   <div class="card">
     <h3>📢 Pour toi</h3>
     <div class="info">Mine chaque jour pour augmenter ton solde.<br>Invite tes amis pour gagner plus vite.</div>
@@ -128,28 +116,79 @@ label{font-size:13px;font-weight:bold;color:#333}
 <!-- WALLET -->
 <div id="page-wallet" class="page">
   <div class="card"><h3>👛 Mon Wallet</h3><div class="balance-big" id="solde2">0.00 LUMA</div><div class="stat"><span>Total miné</span><span id="totalMineWallet">0 LUMA</span></div><div class="stat"><span>Parrainage</span><span>0 LUMA</span></div><button class="btn btn2" onclick="alert('Transfert après KYC Q1 2027')">💸 ENVOYER</button><button class="btn" onclick="alert('Retrait après Listing Q2 2027')">💰 RETIRER</button></div>
+  <div class="card"><h3>📜 Historique</h3><p class="small">Aucune transaction pour le moment.<br>Mine chaque jour pour remplir ton wallet.</p></div>
 </div>
 
 <!-- KYC -->
 <div id="page-kyc" class="page">
-  <div class="card"><h3>✅ KYC</h3><div class="info"><b>Statut : EN COURS</b><br>KYC en Q1 2027. Prépare ta pièce d'identité.</div><input placeholder="Nom comme sur la pièce"><input placeholder="Numéro de la pièce"><button class="btn btn2" onclick="alert('KYC enregistré')">ENVOYER MA DEMANDE</button></div>
+  <div class="card"><h3>✅ KYC - Vérification d'identité</h3><div class="info"><b>Statut : EN COURS</b><br>Le KYC arrive en Q1 2027. Prépare ta pièce d'identité (CNI ou Passeport).</div><input placeholder="Nom comme sur la pièce"><input placeholder="Numéro de la pièce"><button class="btn btn2" onclick="alert('KYC enregistré. Vérification Q1 2027')">ENVOYER MA DEMANDE KYC</button><p class="small">1 compte = 1 personne. Pas de triche.</p></div>
 </div>
 
 <!-- AMIS -->
 <div id="page-amis" class="page">
-  <div class="card"><h3>👥 Mes Amis</h3><p style="color:#000">Gagne <b>+2 LUMA</b> par ami.</p><div class="info" id="lienParrain">Ton lien...</div><button class="btn" onclick="copierLien()">📋 COPIER MON LIEN</button><button class="btn btn2" onclick="alert('Partage sur WhatsApp')">📲 PARTAGER</button></div>
+  <div class="card"><h3>👥 Mes Amis - Parrainage</h3><p style="color:#000">Invite tes amis, gagne <b>+2 LUMA</b> par ami qui mine.</p><div class="info" id="lienParrain">Ton lien...</div><button class="btn" onclick="copierLien()">📋 COPIER MON LIEN</button><button class="btn btn2" onclick="alert('Partage sur WhatsApp !')">📲 PARTAGER SUR WHATSAPP</button><div class="stat"><span>Amis invités</span><span>0</span></div><div class="stat"><span>Gains parrainage</span><span>0 LUMA</span></div></div>
 </div>
 
-<!-- LIVRE BLANC -->
+<!-- LIVRE BLANC CORRIGÉ -->
 <div id="page-livre" class="page">
-  <div class="card"><h3>📖 LIVRE BLANC</h3><p><b>Nom :</b> LUMA NETWORK</p><p><b>Offre totale :</b> 5 Milliards LUMA</p><p><b>Fondateur :</b> 30% = 1.500.000.000</p><p><b>Communauté :</b> 70% = 3.500.000.000</p><p><b>Minage :</b> 10 LUMA / jour</p><p><b>Parrainage :</b> +2 LUMA</p><p><b>KYC :</b> Q1 2027</p><p><b>Listing :</b> Q2 2027</p></div>
+  <div class="card">
+    <h3 style="text-align:center">📖 LIVRE BLANC<br>LUMA NETWORK</h3>
+    <p style="text-align:center"><b>La monnaie qui brille ✨</b><br>Version 1.0 - Décembre 2026</p>
+
+    <h3>1. 🌍 CONTEXTE DE CRÉATION</h3>
+    <p>En Afrique, et partout dans le monde, des millions de personnes n'ont pas accès aux banques, ni aux monnaies numériques. Elles ont un téléphone, mais pas d'argent pour investir.</p>
+    <p>LUMA NETWORK est né de ce constat : <b>tout le monde mérite une chance de posséder une monnaie d'avenir, même sans argent.</b></p>
+    <p>Comme le soleil brille pour tout le monde, LUMA brille pour tout le monde.</p>
+
+    <h3>2. 🎯 OBJECTIFS DE LUMA</h3>
+    <p><b>1.</b> Permettre à tout le monde de miner gratuitement, avec juste un téléphone.</p>
+    <p><b>2.</b> Créer une grande communauté forte en Afrique et dans le monde.</p>
+    <p><b>3.</b> Donner une vraie valeur à LUMA lors du listing.</p>
+    <p><b>4.</b> Permettre à terme de payer, envoyer et recevoir avec LUMA.</p>
+    <p><b>5.</b> Aider les jeunes, les commerçants et les familles à entrer dans l'économie numérique.</p>
+
+    <h3>3. 💡 UTILITÉ DE LA PIÈCE LUMA</h3>
+    <p>À quoi va servir LUMA ?</p>
+    <p><b>✅ Paiement :</b> Payer des produits et services chez les commerçants partenaires.</p>
+    <p><b>✅ Transfert :</b> Envoyer de l'argent à tes proches, rapidement et sans frais élevés.</p>
+    <p><b>✅ Épargne :</b> Garder tes LUMA pour l'avenir, comme on garde de l'or.</p>
+    <p><b>✅ Récompenses :</b> Gagner des LUMA en invitant tes amis et en participant à la communauté.</p>
+    <p><b>✅ Échange :</b> Échanger tes LUMA contre d'autres monnaies après le listing.</p>
+
+    <h3>4. ⛏️ COMMENT ÇA MARCHE ?</h3>
+    <p><b>Minage :</b> 1 fois par 24 heures, tu cliques sur MINER et tu reçois 10 LUMA.</p>
+    <p><b>Parrainage :</b> Tu invites un ami, tu gagnes +2 LUMA quand il mine.</p>
+    <p><b>KYC :</b> Pour sécuriser le réseau, chaque personne vérifie son identité une seule fois.</p>
+    <p><b>Règle :</b> 1 compte = 1 personne. Pas de triche, pas de faux comptes.</p>
+
+    <h3>5. 📈 PRÉDICTIONS DU PRIX LORS DU LISTING</h3>
+    <p>Le listing est prévu en <b>Q2 2027</b>.</p>
+    <p>Le prix de départ dépendra de la taille de la communauté et de la demande. Voici les scénarios envisagés par l'équipe :</p>
+    <div class="info">
+      <b>Scénario Prudent :</b> 0,01 $ à 0,05 $ par LUMA<br><br>
+      <b>Scénario Moyen :</b> 0,05 $ à 0,20 $ par LUMA<br><br>
+      <b>Scénario Fort :</b> 0,20 $ à 0,50 $ par LUMA si la communauté est très grande
+    </div>
+    <p class="small">⚠️ Ceci est une estimation, pas une promesse. Le prix réel sera décidé par le marché.</p>
+
+    <h3>6. 🗺️ FEUILLE DE ROUTE</h3>
+    <p><b>Q4 2026 :</b> Lancement de l'application et début du minage gratuit.</p>
+    <p><b>Q1 2027 :</b> KYC - Vérification d'identité pour tous les mineurs.</p>
+    <p><b>Q2 2027 :</b> Listing - LUMA devient échangeable.</p>
+    <p><b>Q3 2027 :</b> Paiements chez les commerçants partenaires et wallet complet.</p>
+
+    <h3>7. 🤝 CONCLUSION</h3>
+    <p>LUMA NETWORK n'est pas juste une monnaie. C'est une lumière pour ceux qui n'ont jamais eu accès à la richesse numérique.</p>
+    <p><b>Rejoins-nous. Mine chaque jour. Invite tes amis. Et ensemble, faisons briller LUMA. 🌞</b></p>
+    <p class="small">LUMA NETWORK © 2026 - Bénin • Afrique • Monde</p>
+  </div>
 </div>
 
 <!-- PLUS -->
 <div id="page-plus" class="page">
-  <div class="card"><h3>⚙️ Plus</h3><button class="btn btn2" onclick="alert('Support bientôt')">💬 SUPPORT</button><button class="btn btn2" onclick="alert('LUMA - La monnaie qui brille')">ℹ️ À PROPOS</button></div>
+  <div class="card"><h3>⚙️ Plus</h3><button class="btn btn2" onclick="alert('Support LUMA - Bientôt')">💬 SUPPORT</button><button class="btn btn2" onclick="alert('LUMA NETWORK - La monnaie qui brille')">ℹ️ À PROPOS</button><p class="small">LUMA NETWORK © 2026<br>Bénin • Afrique • Monde</p></div>
   <div class="card" id="loginFondateur"><h3>👑 Connexion Fondateur</h3><input id="userFond" placeholder="Nom Fondateur"><input id="passFond" type="password" placeholder="Mot de passe"><button class="btn btn2" onclick="loginFondateur()">SE CONNECTER</button></div>
-  <div class="card" id="fondateurDiv"><h3 style="color:gold">👑 ESPACE FONDATEUR</h3><div class="balance-big" style="color:gold">1.500.000.000 LUMA</div><button class="btn" onclick="fermerFondateur()">FERMER</button></div>
+  <div class="card" id="fondateurDiv"><h3 style="color:gold">👑 ESPACE FONDATEUR</h3><p>Ton Solde Fondateur :</p><div class="balance-big" style="color:gold">1.500.000.000 LUMA</div><p>30% de 5 Milliards - Réservé Fondateur</p><button class="btn" onclick="fermerFondateur()">FERMER</button></div>
 </div>
 
 <div class="navbar">
@@ -164,20 +203,12 @@ label{font-size:13px;font-weight:bold;color:#333}
 
 <script>
 let solde = parseFloat(localStorage.getItem('luma_solde') || 0);
-
-// AU DEBUT : SI PAS DE COMPTE -> ON MONTRE INSCRIPTION. SI DEJA INSCRIT -> ON MONTRE ACCUEIL
 window.onload = function(){
   let params = new URLSearchParams(window.location.search);
   let ref = params.get('ref');
   if(ref) document.getElementById('codeInvite').value = ref;
-  if(localStorage.getItem('luma_nom')){
-    montrerApp();
-  } else {
-    document.getElementById('page-inscription').style.display='block';
-    document.getElementById('app').style.display='none';
-  }
-  updateTimer();
-  setInterval(updateTimer, 1000);
+  if(localStorage.getItem('luma_nom')){ montrerApp(); } else { document.getElementById('page-inscription').style.display='block'; document.getElementById('app').style.display='none'; }
+  updateTimer(); setInterval(updateTimer, 1000);
 }
 function montrerApp(){
   document.getElementById('page-inscription').style.display='none';
@@ -209,21 +240,16 @@ function goPage(nom,el){
   window.scrollTo(0,0);
 }
 function miner(){
-  let last = localStorage.getItem('luma_last');
-  let now = Date.now();
+  let last = localStorage.getItem('luma_last'); let now = Date.now();
   if(last && now-last < 24*60*60*1000){ alert('Tu as déjà miné ! Attends le compte à rebours'); return; }
-  solde+=10;
-  localStorage.setItem('luma_solde', solde);
-  localStorage.setItem('luma_last', now);
+  solde+=10; localStorage.setItem('luma_solde', solde); localStorage.setItem('luma_last', now);
   document.getElementById('cercleMiner').classList.add('mining');
   document.getElementById('texteMiner').innerText='MINAGE...';
   setTimeout(()=>{ document.getElementById('cercleMiner').classList.remove('mining'); document.getElementById('texteMiner').innerText='MINER'; montrerApp(); }, 3000);
   alert('Félicitations ! +10 LUMA ✨');
 }
 function updateTimer(){
-  let last = localStorage.getItem('luma_last');
-  let el = document.getElementById('timer');
-  if(!el) return;
+  let last = localStorage.getItem('luma_last'); let el = document.getElementById('timer'); if(!el) return;
   if(!last){ el.innerText='Clique pour miner'; return; }
   let rest = 24*60*60*1000 - (Date.now() - last);
   if(rest<=0){ el.innerText='✅ Tu peux miner maintenant !'; return; }
