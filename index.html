@@ -4,160 +4,234 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMA NETWORK - La monnaie qui brille</title>
-
-<!-- ICONE LUMA - NOM EXACT GITHUB -->
 <link rel="icon" href="IMG-20261213-WA5050.jpg">
 <link rel="apple-touch-icon" href="IMG-20261213-WA5050.jpg">
 <meta name="theme-color" content="#0f3d2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="LUMA">
 <link rel="manifest" href="manifest.json">
-
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f3d2e;color:white;text-align:center}
-header{padding:20px 15px 10px}
-header img{width:150px;border-radius:20px;box-shadow:0 0 25px gold;cursor:pointer}
-h1{color:#FFD700;margin:10px 0 0;font-size:28px}
-.slogan{font-size:14px;margin:5px 0 15px}
-.card{background:#fff;color:#222;margin:15px;border-radius:18px;padding:20px;text-align:left}
-.balance{font-size:34px;font-weight:bold;color:#0f3d2e;text-align:center}
-.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#FFD700;font-weight:bold;font-size:17px;margin-top:12px;cursor:pointer}
-.btn2{background:#0f3d2e;color:white}
+body{margin:0;background:#0f3d2e;color:#fff;padding-bottom:80px}
+header{padding:18px 15px 5px;text-align:center}
+header img{width:120px;border-radius:18px;box-shadow:0 0 20px #FFD700;cursor:pointer}
+h1{color:#fff;margin:8px 0 0;font-size:26px}
+.slogan{color:#fff;font-size:14px;font-weight:bold;margin:4px 0}
+.badge{display:inline-block;background:#FFD700;color:#000;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:bold}
+.page{display:none;padding:5px 15px 15px}
+.page.active{display:block}
+.card{background:#fff;color:#222;margin:14px 0;border-radius:18px;padding:18px}
+.card h3{margin-top:0;color:#0f3d2e}
+.balance{font-size:38px;font-weight:bold;color:#0f3d2e;text-align:center}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#FFD700;color:#000;font-weight:bold;font-size:17px;margin-top:12px;cursor:pointer}
+.btn2{background:#0f3d2e;color:#fff}
 input{width:100%;padding:13px;border-radius:10px;border:1px solid #ccc;margin:7px 0}
-.small{font-size:13px;color:#666;text-align:center}
-.badge{display:inline-block;background:#FFF3CD;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-footer{padding:15px;font-size:12px;color:#ccc}
-/* FONDATEUR CACHÉ */
-#loginFondateur, #fondateurDiv{display:none}
-#fondateurDiv{background:#111;color:white;border:2px solid gold}
+.small{font-size:13px;color:#555;text-align:center}
+.info{background:#FFF8DC;border:1px solid #FFD700;border-radius:12px;padding:12px;color:#000;font-size:14px}
+.stat{display:flex;justify-content:space-between;background:#f2f2f2;padding:12px;border-radius:10px;margin:8px 0;color:#000;font-weight:bold}
+.navbar{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:2px solid #FFD700;z-index:100}
+.nav-item{text-align:center;font-size:11px;color:#777;cursor:pointer;flex:1}
+.nav-item span{font-size:22px;display:block}
+.nav-item.active{color:#0f3d2e;font-weight:bold}
+/* POPUP COMPTE */
+.popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:200;justify-content:center;align-items:center;padding:15px}
+.popup-box{background:#fff;color:#222;width:100%;max-width:400px;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
+.popup-box h3{color:#0f3d2e;margin-top:0;text-align:center}
+label{font-size:13px;font-weight:bold;color:#333}
+#loginFondateur,#fondateurDiv{display:none}
+#fondateurDiv{background:#111;color:#fff;border:2px solid gold}
 </style>
 </head>
 <body>
 
 <header>
-  <!-- CLIQUE 5 FOIS SUR LE LOGO POUR OUVRIR FONDATEUR -->
-  <img id="logoLuma" src="IMG-20261213-WA5050.jpg" alt="LUMA NETWORK" onclick="compteClicLogo()">
+  <img src="IMG-20261213-WA5050.jpg" onclick="compteClicLogo()">
   <h1>LUMA NETWORK</h1>
   <div class="slogan">La monnaie qui brille ✨</div>
   <span class="badge">MINAGE GRATUIT • 10 LUMA / JOUR</span>
 </header>
 
-<div class="card">
-  <div style="text-align:center">Ton Solde LUMA</div>
-  <div class="balance" id="solde">0.00 LUMA</div>
-  <div class="small">Prêt à miner</div>
-  <button class="btn" onclick="miner()">☀️ MINER 10 LUMA</button>
-  <button class="btn btn2" onclick="showParrainage()">👥 PARRAINAGE - GAGNE +2 LUMA</button>
+<!-- ACCUEIL -->
+<div id="page-accueil" class="page active">
+  <div class="card">
+    <div style="text-align:center;color:#0f3d2e;font-weight:bold">Ton Solde LUMA</div>
+    <div class="balance" id="solde">0.00 LUMA</div>
+    <div class="small" id="msgBienvenue">Crée ton compte pour commencer à miner</div>
+    <button class="btn" onclick="miner()">☀️ MINER 10 LUMA</button>
+    <button class="btn btn2" onclick="goPage('amis')">👥 PARRAINAGE - GAGNE +2 LUMA</button>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h3>👤 Tu n'as pas encore de compte ?</h3>
+    <p style="color:#333">Rejoins LUMA NETWORK en 30 secondes, c'est gratuit.</p>
+    <!-- BOUTON CREER COMPTE -->
+    <button class="btn" onclick="ouvrirPopupCompte()">👉 CLIQUEZ ICI POUR CRÉER VOTRE COMPTE</button>
+    <p class="small">Nom, Prénom, Email et Numéro - C'est tout !</p>
+  </div>
+
+  <div class="card">
+    <h3>📢 Actualités LUMA</h3>
+    <div class="info">✅ Minage lancé ! 10 LUMA par jour.<br><br>🔐 KYC : Q1 2027<br>📈 Listing : Q2 2027<br><br>🌞 5 Milliards LUMA au total.</div>
+  </div>
 </div>
 
-<div class="card">
-  <h3>👤 Créer ton compte</h3>
-  <input id="nom" placeholder="Ton nom complet">
-  <input id="tel" placeholder="Ton numéro WhatsApp">
-  <button class="btn btn2" onclick="creerCompte()">CRÉER MON COMPTE</button>
-  <p class="small" id="msgCompte"></p>
+<!-- WALLET -->
+<div id="page-wallet" class="page">
+  <div class="card">
+    <h3>👛 Mon Wallet</h3>
+    <div class="balance" id="solde2">0.00 LUMA</div>
+    <div class="small">En attente du listing Q2 2027</div>
+    <div class="stat"><span>Total miné</span><span id="totalMineWallet">0 LUMA</span></div>
+    <div class="stat"><span>Parrainage gagné</span><span>0 LUMA</span></div>
+    <div class="stat"><span>Offre totale</span><span>5.000.000.000</span></div>
+    <button class="btn btn2" onclick="alert('Transfert après KYC Q1 2027')">💸 ENVOYER LUMA</button>
+    <button class="btn" onclick="alert('Retrait après Listing Q2 2027')">💰 RETIRER</button>
+  </div>
 </div>
 
-<div class="card">
-  <h3>📖 LIVRE BLANC - LUMA NETWORK</h3>
-  <p><b>Nom :</b> LUMA NETWORK (LUMA)</p>
-  <p><b>Slogan :</b> La monnaie qui brille</p>
-  <p><b>Offre totale :</b> 5 Milliards LUMA (5.000.000.000)</p>
-  <p><b>Fondateur :</b> 30% = 1.500.000.000 LUMA</p>
-  <p><b>Communauté :</b> 70% = 3.500.000.000 LUMA</p>
-  <p><b>Minage :</b> 10 LUMA / jour, gratuit, 1 fois par 24h</p>
-  <p><b>Parrainage :</b> +2 LUMA par filleul</p>
-  <p><b>KYC :</b> En cours - Prévu Q1 2027</p>
-  <p><b>Listing :</b> Prévu Q2 2027</p>
-  <p><b>Mission :</b> Donner à tout le monde, même sans argent, une monnaie qui brille.</p>
+<!-- KYC -->
+<div id="page-kyc" class="page">
+  <div class="card">
+    <h3>✅ KYC - Vérification</h3>
+    <div class="info"><b>Statut : EN COURS</b><br>Le KYC arrive en Q1 2027. Prépare ta pièce d'identité.</div>
+    <input placeholder="Nom comme sur la pièce">
+    <input placeholder="Numéro de la pièce">
+    <button class="btn btn2" onclick="alert('KYC enregistré. Vérification Q1 2027')">ENVOYER MA DEMANDE KYC</button>
+  </div>
 </div>
 
-<!-- CONNEXION FONDATEUR CACHÉE - PERSONNE NE VOIT ÇA -->
-<div class="card" id="loginFondateur">
-  <h3>👑 Connexion Fondateur</h3>
-  <input id="userFond" placeholder="Nom Fondateur">
-  <input id="passFond" type="password" placeholder="Mot de passe Fondateur">
-  <button class="btn btn2" onclick="loginFondateur()">SE CONNECTER EN TANT QUE FONDATEUR</button>
-  <p class="small">Espace privé - Fondateur uniquement</p>
+<!-- AMIS -->
+<div id="page-amis" class="page">
+  <div class="card">
+    <h3>👥 Mes Amis - Parrainage</h3>
+    <p style="color:#000">Invite tes amis, gagne <b>+2 LUMA</b> par ami.</p>
+    <div class="info" id="lienParrain">Ton lien : Crée ton compte d'abord</div>
+    <button class="btn" onclick="copierLien()">📋 COPIER MON LIEN</button>
+    <button class="btn btn2" onclick="alert('Partage sur WhatsApp !')">📲 PARTAGER SUR WHATSAPP</button>
+    <div class="stat"><span>Amis invités</span><span>0</span></div>
+    <div class="stat"><span>Gains parrainage</span><span>0 LUMA</span></div>
+  </div>
 </div>
 
-<div class="card" id="fondateurDiv">
-  <h3>👑 ESPACE FONDATEUR - BIENVENUE CHEF</h3>
-  <p>Ton Solde Fondateur :</p>
-  <div class="balance" style="color:gold">1.500.000.000 LUMA</div>
-  <p>Part : 30% de 5 Milliards</p>
-  <hr>
-  <p><b>Total miné par la communauté :</b> <span id="totalMine">0</span> LUMA</p>
-  <p><b>Il reste à miner :</b> 3.500.000.000 LUMA</p>
-  <p><b>KYC :</b> En cours - Q1 2027</p>
-  <p><b>Listing :</b> Prévu Q2 2027</p>
-  <button class="btn" onclick="fermerFondateur()">FERMER ESPACE FONDATEUR</button>
+<!-- LIVRE BLANC -->
+<div id="page-livre" class="page">
+  <div class="card">
+    <h3>📖 LIVRE BLANC - LUMA NETWORK</h3>
+    <p><b>Nom :</b> LUMA NETWORK (LUMA)</p>
+    <p><b>Slogan :</b> La monnaie qui brille</p>
+    <p><b>Offre totale :</b> 5 Milliards LUMA</p>
+    <p><b>Fondateur :</b> 30% = 1.500.000.000 LUMA</p>
+    <p><b>Communauté :</b> 70% = 3.500.000.000 LUMA</p>
+    <p><b>Minage :</b> 10 LUMA / jour, gratuit</p>
+    <p><b>Parrainage :</b> +2 LUMA par filleul</p>
+    <p><b>KYC :</b> Q1 2027</p>
+    <p><b>Listing :</b> Q2 2027</p>
+    <p><b>Mission :</b> Donner à tout le monde une monnaie qui brille.</p>
+  </div>
 </div>
 
-<div class="card">
-  <h3>🔐 KYC - Vérification</h3>
-  <p>Le KYC arrive en <b>Q1 2027</b>.</p>
+<!-- PLUS -->
+<div id="page-plus" class="page">
+  <div class="card"><h3>⚙️ Plus</h3>
+    <button class="btn btn2" onclick="alert('Support LUMA - Bientôt')">💬 SUPPORT</button>
+    <button class="btn btn2" onclick="alert('LUMA NETWORK - La monnaie qui brille')">ℹ️ À PROPOS</button>
+    <p class="small">LUMA NETWORK © 2026<br>Bénin • Afrique • Monde</p>
+  </div>
+  <div class="card" id="loginFondateur"><h3>👑 Connexion Fondateur</h3><input id="userFond" placeholder="Nom Fondateur"><input id="passFond" type="password" placeholder="Mot de passe"><button class="btn btn2" onclick="loginFondateur()">SE CONNECTER</button></div>
+  <div class="card" id="fondateurDiv"><h3 style="color:gold">👑 ESPACE FONDATEUR</h3><div class="balance" style="color:gold">1.500.000.000 LUMA</div><p>30% de 5 Milliards</p><button class="btn" onclick="fermerFondateur()">FERMER</button></div>
 </div>
 
-<footer>LUMA NETWORK © 2026 - La monnaie qui brille 🌞<br>Bénin • Afrique • Monde</footer>
+<!-- POPUP CREATION COMPTE -->
+<div id="popupCompte" class="popup">
+  <div class="popup-box">
+    <h3>👤 CRÉER VOTRE COMPTE LUMA</h3>
+    <p class="small">C'est gratuit, 30 secondes</p>
+    <label>Nom *</label>
+    <input id="nom" placeholder="Ex: DOSSOU">
+    <label>Prénom *</label>
+    <input id="prenom" placeholder="Ex: Jean">
+    <label>Email *</label>
+    <input id="email" type="email" placeholder="Ex: jean@gmail.com">
+    <label>Numéro de téléphone *</label>
+    <input id="tel" placeholder="Ex: 96 00 00 00">
+    <label>Code d'invitation (si parrainé)</label>
+    <input id="codeInvite" placeholder="Code parrain - automatique si tu as un lien">
+    <label>Mot de passe *</label>
+    <input id="mdp" type="password" placeholder="Choisis un mot de passe">
+    <button class="btn btn2" onclick="creerCompte()">✅ CRÉER MON COMPTE</button>
+    <button class="btn" onclick="fermerPopupCompte()" style="background:#eee">ANNULER</button>
+    <p class="small" id="msgCompte"></p>
+  </div>
+</div>
+
+<!-- BARRE BAS -->
+<div class="navbar">
+  <div class="nav-item active" onclick="goPage('accueil',this)"><span>🏠</span>Accueil</div>
+  <div class="nav-item" onclick="goPage('wallet',this)"><span>👛</span>Wallet</div>
+  <div class="nav-item" onclick="goPage('kyc',this)"><span>✅</span>KYC</div>
+  <div class="nav-item" onclick="goPage('amis',this)"><span>👥</span>Amis</div>
+  <div class="nav-item" onclick="goPage('livre',this)"><span>📖</span>Livre Blanc</div>
+  <div class="nav-item" onclick="goPage('plus',this)"><span>⚙️</span>Plus</div>
+</div>
 
 <script>
 let solde = parseFloat(localStorage.getItem('luma_solde') || 0);
-document.getElementById('solde').innerText = solde.toFixed(2) + ' LUMA';
+function refreshSolde(){ document.getElementById('solde').innerText=solde.toFixed(2)+' LUMA'; document.getElementById('solde2').innerText=solde.toFixed(2)+' LUMA'; document.getElementById('totalMineWallet').innerText=solde.toFixed(0)+' LUMA'; }
+refreshSolde();
 
+// RECUPERE LE CODE PARRAIN DANS LE LIEN ?ref=...
+window.onload = function(){
+  let params = new URLSearchParams(window.location.search);
+  let ref = params.get('ref');
+  if(ref){ document.getElementById('codeInvite').value = ref; }
+  let nomSauve = localStorage.getItem('luma_nom');
+  if(nomSauve){
+    document.getElementById('msgBienvenue').innerText = 'Bonjour ' + nomSauve + ' 🌞';
+    document.getElementById('lienParrain').innerText = 'Ton lien : https://lumanetwork.github.io/Luma-Network-/?ref=' + nomSauve;
+  }
+}
+function goPage(nom,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+nom).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+function ouvrirPopupCompte(){ document.getElementById('popupCompte').style.display='flex'; }
+function fermerPopupCompte(){ document.getElementById('popupCompte').style.display='none'; }
 function miner(){
-  let last = localStorage.getItem('luma_last');
-  let now = Date.now();
-  if(last && now - last < 24*60*60*1000){ alert('Tu as déjà miné ! Reviens dans 24h 🌞'); return; }
-  solde += 10;
-  localStorage.setItem('luma_solde', solde);
-  localStorage.setItem('luma_last', now);
-  document.getElementById('solde').innerText = solde.toFixed(2) + ' LUMA';
-  alert('Félicitations ! +10 LUMA ✨');
+  let last=localStorage.getItem('luma_last'); let now=Date.now();
+  if(!localStorage.getItem('luma_nom')){ alert('Crée d’abord ton compte ! Clique sur CRÉER VOTRE COMPTE'); ouvrirPopupCompte(); return; }
+  if(last && now-last < 24*60*60*1000){ alert('Tu as déjà miné ! Reviens dans 24h 🌞'); return; }
+  solde+=10; localStorage.setItem('luma_solde',solde); localStorage.setItem('luma_last',now); refreshSolde(); alert('Félicitations ! +10 LUMA ✨');
 }
 function creerCompte(){
-  let nom = document.getElementById('nom').value;
-  let tel = document.getElementById('tel').value;
-  if(!nom || !tel){ alert('Mets ton nom et ton numéro'); return; }
-  localStorage.setItem('luma_nom', nom);
-  document.getElementById('msgCompte').innerText = 'Compte créé pour ' + nom + ' ✅ Bienvenue dans LUMA !';
+  let nom=document.getElementById('nom').value.trim();
+  let prenom=document.getElementById('prenom').value.trim();
+  let email=document.getElementById('email').value.trim();
+  let tel=document.getElementById('tel').value.trim();
+  let code=document.getElementById('codeInvite').value.trim();
+  let mdp=document.getElementById('mdp').value;
+  if(!nom||!prenom||!email||!tel||!mdp){ alert('Remplis Nom, Prénom, Email, Numéro et Mot de passe'); return; }
+  localStorage.setItem('luma_nom', prenom+' '+nom);
+  localStorage.setItem('luma_email', email);
+  localStorage.setItem('luma_tel', tel);
+  localStorage.setItem('luma_parrain', code);
+  document.getElementById('msgBienvenue').innerText='Bonjour '+prenom+' 🌞 Bienvenue dans LUMA !';
+  document.getElementById('lienParrain').innerText='Ton lien : https://lumanetwork.github.io/Luma-Network-/?ref='+prenom;
+  document.getElementById('msgCompte').innerText='Compte créé ✅ Bienvenue '+prenom+' !';
+  setTimeout(()=>{ fermerPopupCompte(); }, 1000);
+  alert('Bienvenue '+prenom+' ! Ton compte LUMA est créé ✅\nParrain : '+(code||'Aucun'));
 }
-function showParrainage(){
-  let nom = localStorage.getItem('luma_nom') || 'AMI';
-  alert('Ton lien : https://lumanetwork.github.io/Luma-Network-/?ref=' + nom);
-}
-
-// --- SYSTEME FONDATEUR SECRET ---
-let clics = 0;
-function compteClicLogo(){
-  clics++;
-  if(clics === 5){
-    clics = 0;
-    document.getElementById('loginFondateur').style.display = 'block';
-    document.getElementById('loginFondateur').scrollIntoView();
-  }
-  setTimeout(()=>{clics=0}, 3000);
-}
-
+function copierLien(){ alert('Lien copié ! Partage-le'); }
+let clics=0;
+function compteClicLogo(){ clics++; if(clics===5){clics=0; goPage('plus'); document.getElementById('loginFondateur').style.display='block';} setTimeout(()=>{clics=0},3000); }
 function loginFondateur(){
-  let u = document.getElementById('userFond').value;
-  let p = document.getElementById('passFond').value;
-  // CHANGE ICI TON NOM ET TON MOT DE PASSE FONDATEUR
-  if(u === 'FONDATEUR' && p === 'LUMA2026'){
-    document.getElementById('loginFondateur').style.display = 'none';
-    document.getElementById('fondateurDiv').style.display = 'block';
-    document.getElementById('fondateurDiv').scrollIntoView();
-    document.getElementById('totalMine').innerText = solde.toFixed(0);
-  } else {
-    alert('Identifiants Fondateur incorrects');
-  }
+  let u=document.getElementById('userFond').value; let p=document.getElementById('passFond').value;
+  if(u==='FONDATEUR' && p==='LUMA2026'){ document.getElementById('loginFondateur').style.display='none'; document.getElementById('fondateurDiv').style.display='block'; }
+  else alert('Identifiants incorrects');
 }
-function fermerFondateur(){
-  document.getElementById('fondateurDiv').style.display = 'none';
-  document.getElementById('loginFondateur').style.display = 'none';
-}
+function fermerFondateur(){ document.getElementById('fondateurDiv').style.display='none'; }
 </script>
 </body>
 </html>
