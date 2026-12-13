@@ -258,12 +258,35 @@ function updateTimer(){
   el.innerText = 'Prochain minage dans : ' + h + 'h ' + m + 'm ' + s + 's';
 }
 function copierLien(){ alert('Lien copié !'); }
+
+// ===== FONDATEUR CORRIGÉ =====
 let clics=0;
-function compteClicLogo(){ clics++; if(clics===5){clics=0; goPage('plus'); document.getElementById('loginFondateur').style.display='block';} setTimeout(()=>{clics=0},3000); }
+let dernierClic=0;
+function compteClicLogo(){
+  let maintenant = Date.now();
+  if(mmaintenant - dernierClic > 2000){ clics=0; }
+  dernierClic = maintenant;
+  clics++;
+  if(clics>=5){
+    clics=0;
+    alert("Mode Fondateur débloqué 👑");
+    goPage('plus');
+    document.getElementById('loginFondateur').style.display='block';
+    document.getElementById('loginFondateur').scrollIntoView();
+  }
+}
 function loginFondateur(){
-  let u=document.getElementById('userFond').value; let p=document.getElementById('passFond').value;
-  if(u==='FONDATEUR' && p==='LUMA2026'){ document.getElementById('loginFondateur').style.display='none'; document.getElementById('fondateurDiv').style.display='block'; }
-  else alert('Incorrect');
+  let uRaw = document.getElementById('userFond').value;
+  let pRaw = document.getElementById('passFond').value;
+  let u = uRaw.trim().toUpperCase();
+  let p = pRaw.trim().toUpperCase();
+  if(u === 'FONDATEUR' && p === 'LUMA2026'){
+    document.getElementById('loginFondateur').style.display='none';
+    document.getElementById('fondateurDiv').style.display='block';
+    alert("Bienvenue Fondateur 👑");
+  } else {
+    alert('Incorrect chef.\nTu as mis : "' + uRaw + '" / "' + pRaw + '"\n\nIl faut mettre :\nNom : FONDATEUR\nMot de passe : LUMA2026');
+  }
 }
 function fermerFondateur(){ document.getElementById('fondateurDiv').style.display='none'; }
 </script>
