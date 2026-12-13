@@ -2,271 +2,162 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUMA Network - Mine gratuitement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMA NETWORK - La monnaie qui brille</title>
+
+<!-- ICONE LUMA - NOM EXACT GITHUB -->
+<link rel="icon" href="IMG-20261213-WA5050.jpg">
+<link rel="apple-touch-icon" href="IMG-20261213-WA5050.jpg">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LUMA">
+<link rel="manifest" href="manifest.json">
+
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#0f3d2e;color:#fff}
-header{text-align:center;padding:18px}
-header h1{margin:0;font-size:28px;color:#ffcc00;letter-spacing:2px}
-header p{margin:5px 0 0;color:#eafff3;font-size:13px}
-.wrap{max-width:480px;margin:auto;padding:14px}
-.card{background:#fff;color:#111;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.card h3{margin:0 0 8px}
-.btn{background:#ffcc00;color:#000;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
-.btn-green{background:#0f7a4d;color:#fff}
-.btn-dark{background:#0f3d2e;color:#fff}
-.btn-grey{background:#e5e7eb;color:#555}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
-.small{font-size:13px;color:#555}
-.center{text-align:center}
-.mine-circle{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#ffcc00 0%,#f59e0b 55%,#92400e 100%);margin:14px auto;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;box-shadow:0 0 40px #ffcc00;border:5px solid #fff}
-.mine-circle.mining{animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.mine-circle b{font-size:28px;color:#000}
-.mine-circle span{font-size:12px;font-weight:800;color:#000}
-.balance{font-size:36px;font-weight:900;text-align:center;color:#0f3d2e}
-.balance span{font-size:16px;color:#f59e0b}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.stat{background:#eefdf3;border:1px solid #c8f0d4;border-radius:12px;padding:10px 4px;text-align:center;font-size:12px}
-.stat b{display:block;font-size:18px}
-.ref-box{background:#fff7cc;border:2px dashed #f59e0b;border-radius:12px;padding:12px;text-align:center}
-.hidden{display:none}
-.topbar{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111;padding:12px;border-radius:12px;margin-bottom:12px}
-.topbar button{background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
-.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#ffcc00;width:0%}
-.flag{display:flex;height:7px}.flag div{height:100%}
-.g{background:#007A3D;width:42%}.y{background:#FCD116;width:30%}.r{background:#E8112D;width:28%}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.menu-btn{background:#fff;border:2px solid #0f3d2e;border-radius:12px;padding:12px;text-align:center;cursor:pointer;font-weight:800;font-size:13px}
-.badge{background:#ffcc00;color:#000;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:900}
-.kyc-box{background:#fff7cc;border:2px solid #f59e0b;border-radius:14px;padding:14px;text-align:center}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ddd;padding:8px;text-align:left}th{background:#0f3d2e;color:#fff}
-.roadmap{border-left:4px solid #ffcc00;padding-left:12px;margin:10px 0}
-.roadmap b{color:#0f7a4d}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f3d2e;color:white;text-align:center}
+header{padding:20px 15px 10px}
+header img{width:150px;border-radius:20px;box-shadow:0 0 25px gold;cursor:pointer}
+h1{color:#FFD700;margin:10px 0 0;font-size:28px}
+.slogan{font-size:14px;margin:5px 0 15px}
+.card{background:#fff;color:#222;margin:15px;border-radius:18px;padding:20px;text-align:left}
+.balance{font-size:34px;font-weight:bold;color:#0f3d2e;text-align:center}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;background:#FFD700;font-weight:bold;font-size:17px;margin-top:12px;cursor:pointer}
+.btn2{background:#0f3d2e;color:white}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #ccc;margin:7px 0}
+.small{font-size:13px;color:#666;text-align:center}
+.badge{display:inline-block;background:#FFF3CD;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+footer{padding:15px;font-size:12px;color:#ccc}
+/* FONDATEUR CACHÉ */
+#loginFondateur, #fondateurDiv{display:none}
+#fondateurDiv{background:#111;color:white;border:2px solid gold}
 </style>
 </head>
 <body>
-<div class="flag"><div class="g"></div><div class="y"></div><div class="r"></div></div>
-<header><h1>✨ LUMA</h1><p>LUMA Network - La monnaie qui brille pour tout le monde</p></header>
-<div class="wrap">
 
-<!-- ACCUEIL -->
-<div id="pageHome">
-<div class="card center">
-<h3>⛏️ Mine gratuitement 10 LUMA / jour</h3>
-<p class="small">Juste 1 clic par jour. Même téléphone éteint, ça mine.</p>
-<div style="font-size:48px">🌞</div>
-<p><b>Total : 5 Milliards de LUMA</b><br><span class="small">Jamais plus. Plus tôt tu mines, plus tu gagnes.</span></p>
-<button class="btn" onclick="showPage('pageRegister')">🚀 Commencer à miner - Gratuit</button>
-<button class="btn btn-green" onclick="showPage('pageLogin')">🔐 J'ai déjà un compte</button>
-<button class="btn btn-dark" onclick="showPage('pageWhitepaper')">📖 Lire le Livre Blanc</button>
-</div>
-<div class="card">
-<h3>🗓️ Roadmap officielle LUMA</h3>
-<p class="small"><b>Q1 2027 :</b> Ouverture du KYC<br><b>Q2 2027 :</b> Listing de LUMA commence<br><b>Objectif :</b> 100.000 utilisateurs avant le KYC</p>
-</div>
-<div class="card center"><b>Total mineurs : <span id="homeMineurs">0</span></b></div>
-</div>
-
-<!-- INSCRIPTION -->
-<div id="pageRegister" class="hidden">
-<div class="card"><h3>🚀 Créer mon compte LUMA</h3>
-<input id="regNom" placeholder="Nom">
-<input id="regPrenom" placeholder="Prénom">
-<input id="regTel" placeholder="Numéro WhatsApp">
-<input id="regCodeParrain" placeholder="Code parrain (optionnel)">
-<input id="regPass" type="password" placeholder="Mot de passe">
-<button class="btn" onclick="doRegister()">Créer mon compte & Miner</button>
-<p class="center small">Tu as déjà un compte ? <b style="color:#0f7a4d;cursor:pointer" onclick="showPage('pageLogin')">Connecte-toi</b></p>
-</div>
-</div>
-
-<!-- CONNEXION -->
-<div id="pageLogin" class="hidden">
-<div class="card"><h3>🔐 Connexion LUMA</h3>
-<input id="loginTel" placeholder="Numéro WhatsApp">
-<input id="loginPass" type="password" placeholder="Mot de passe">
-<button class="btn btn-green" onclick="doLogin()">Se connecter</button>
-<p class="center small">Pas de compte ? <b style="color:#0f7a4d;cursor:pointer" onclick="showPage('pageRegister')">Crée-le</b></p>
-</div>
-</div>
-
-<!-- DASHBOARD -->
-<div id="pageDash" class="hidden">
-<div class="topbar"><b id="dashName">Mineur</b><button onclick="logout()">Sortir</button></div>
+<header>
+  <!-- CLIQUE 5 FOIS SUR LE LOGO POUR OUVRIR FONDATEUR -->
+  <img id="logoLuma" src="IMG-20261213-WA5050.jpg" alt="LUMA NETWORK" onclick="compteClicLogo()">
+  <h1>LUMA NETWORK</h1>
+  <div class="slogan">La monnaie qui brille ✨</div>
+  <span class="badge">MINAGE GRATUIT • 10 LUMA / JOUR</span>
+</header>
 
 <div class="card">
-<div class="center small">MON SOLDE LUMA</div>
-<div class="balance"><span id="dashBalance">0.0000</span> <span>LUMA</span></div>
-<div class="center small">Vitesse : <b id="dashVitesse">10 LUMA / jour</b> | KYC : <span class="badge">EN ATTENTE Q1 2027</span></div>
-<div class="progress"><div id="mineProgress"></div></div>
-<div class="center small" id="mineTimer">Prêt à miner</div>
-<div class="mine-circle" id="mineBtn" onclick="toggleMining()">
-<b id="mineBtnText">⛏️ MINER</b><span>CLIQUE ICI</span>
-</div>
-<button class="btn btn-green" onclick="claimLuma()">💰 Réclamer mes LUMA</button>
-<div class="menu-grid">
-<div class="menu-btn" onclick="showPage('pageWhitepaper')">📖<br>Livre Blanc</div>
-<div class="menu-btn" onclick="showPage('pageKyc')">🪪<br>KYC - Vérification</div>
-</div>
+  <div style="text-align:center">Ton Solde LUMA</div>
+  <div class="balance" id="solde">0.00 LUMA</div>
+  <div class="small">Prêt à miner</div>
+  <button class="btn" onclick="miner()">☀️ MINER 10 LUMA</button>
+  <button class="btn btn2" onclick="showParrainage()">👥 PARRAINAGE - GAGNE +2 LUMA</button>
 </div>
 
 <div class="card">
-<h3>👥 Parrainage</h3>
-<div class="ref-box"><b>Ton code parrain :</b><br><span id="myCode" style="font-size:22px;font-weight:900;color:#92400e">LUMA-XXXX</span><br><span class="small">Chaque filleul actif = +2.5 LUMA / jour</span><br><br><button class="btn btn-dark" onclick="copyCode()">📋 Copier mon code</button></div>
-<div class="stat-grid">
-<div class="stat"><b id="statFilleuls">0</b>Filleuls</div>
-<div class="stat"><b id="statBonus">0</b>Bonus / jour</div>
-<div class="stat"><b id="statTotalMine">0</b>Total miné</div>
-</div>
-</div>
-<div class="card"><h3>🏆 Classement LUMA</h3><div id="leaderboard"></div></div>
+  <h3>👤 Créer ton compte</h3>
+  <input id="nom" placeholder="Ton nom complet">
+  <input id="tel" placeholder="Ton numéro WhatsApp">
+  <button class="btn btn2" onclick="creerCompte()">CRÉER MON COMPTE</button>
+  <p class="small" id="msgCompte"></p>
 </div>
 
-<!-- LIVRE BLANC -->
-<div id="pageWhitepaper" class="hidden">
 <div class="card">
-<h3>📖 LIVRE BLANC - LUMA NETWORK</h3>
-<p class="small">Version 1.0 - Toutes les informations officielles de LUMA</p>
-<h3>1. C'est quoi LUMA ?</h3>
-<p class="small">LUMA Network est une monnaie numérique gratuite, minée avec le téléphone. Pas besoin d'argent, pas besoin d'ordinateur puissant. Tout le monde peut miner, partout, surtout en Afrique. Le nom LUMA veut dire LUMIÈRE. LUMA c'est la monnaie qui brille pour tout le monde.</p>
-<h3>2. Comment miner ?</h3>
-<p class="small">- Crée ton compte avec ton numéro WhatsApp<br>- Clique sur MINER 1 fois par jour<br>- Ça mine pendant 24h même si ton téléphone est éteint<br>- Après 24h, tu réclames tes LUMA et tu relances<br>- Seul : 10 LUMA / jour = 300 LUMA / mois<br>- Avec 1 filleul actif : +2.5 LUMA / jour<br>- Avec 10 filleuls : +25 LUMA / jour</p>
-<h3>3. Tokenomics - 5 Milliards de LUMA</h3>
-<table><tr><th>Pour qui</th><th>%</th><th>Nombre</th></tr>
-<tr><td>Mineurs / Communauté</td><td>60%</td><td>3.000.000.000</td></tr>
-<tr><td>Équipe & Fondateurs</td><td>20%</td><td>1.000.000.000</td></tr>
-<tr><td>Développement & Marketing</td><td>10%</td><td>500.000.000</td></tr>
-<tr><td>Réserve & Partenariats</td><td>10%</td><td>500.000.000</td></tr>
-<tr><td><b>Total</b></td><td><b>100%</b></td><td><b>5.000.000.000</b></td></tr></table>
-<h3>4. Halving - La rareté</h3>
-<p class="small">- 0 à 100.000 mineurs : 10 LUMA / jour<br>- 100.000 à 1.000.000 mineurs : 5 LUMA / jour<br>- Après 1.000.000 mineurs : 2.5 LUMA / jour<br>Plus tôt tu mines, plus tu gagnes.</p>
-<h3>5. KYC - Vérification d'identité</h3>
-<p class="small">Le KYC sert à prouver que tu es une vraie personne, pas un robot, et à protéger tes LUMA. Un seul compte par personne. Sans KYC, tu ne pourras pas retirer ou vendre tes LUMA après le listing.</p>
-<h3>6. ROADMAP OFFICIELLE</h3>
-<div class="roadmap"><b>Maintenant - Décembre 2026 :</b><br><span class="small">Lancement du minage, recrutement des premiers mineurs, objectif 100.000 utilisateurs.</span></div>
-<div class="roadmap"><b>Q1 2027 (Janvier - Mars 2027) - KYC :</b><br><span class="small">Ouverture du KYC. Les utilisateurs importent leurs photos, leur pièce d'identité, et font la vérification du visage. Tous les mineurs doivent passer le KYC.</span></div>
-<div class="roadmap"><b>Q2 2027 (Avril - Juin 2027) - LISTING :</b><br><span class="small">Listing de LUMA commence. LUMA sera listée pour être échangée / vendue. Seuls les comptes vérifiés KYC pourront retirer.</span></div>
-<div class="roadmap"><b>Après Q2 2027 :</b><br><span class="small">Développement de l'écosystème LUMA : paiements, boutiques, transferts.</span></div>
-<h3>7. Règles</h3>
-<p class="small">- 1 compte = 1 personne<br>- Pas de faux comptes, pas de robots<br>- Mine tous les jours pour ne pas perdre ta vitesse<br>- Respecte la communauté</p>
-<p class="center small"><b>LUMA Network - La monnaie qui brille pour tout le monde ✨</b></p>
-<button class="btn btn-green" onclick="backFromInfo()">⬅️ Retour</button>
-</div>
+  <h3>📖 LIVRE BLANC - LUMA NETWORK</h3>
+  <p><b>Nom :</b> LUMA NETWORK (LUMA)</p>
+  <p><b>Slogan :</b> La monnaie qui brille</p>
+  <p><b>Offre totale :</b> 5 Milliards LUMA (5.000.000.000)</p>
+  <p><b>Fondateur :</b> 30% = 1.500.000.000 LUMA</p>
+  <p><b>Communauté :</b> 70% = 3.500.000.000 LUMA</p>
+  <p><b>Minage :</b> 10 LUMA / jour, gratuit, 1 fois par 24h</p>
+  <p><b>Parrainage :</b> +2 LUMA par filleul</p>
+  <p><b>KYC :</b> En cours - Prévu Q1 2027</p>
+  <p><b>Listing :</b> Prévu Q2 2027</p>
+  <p><b>Mission :</b> Donner à tout le monde, même sans argent, une monnaie qui brille.</p>
 </div>
 
-<!-- KYC -->
-<div id="pageKyc" class="hidden">
+<!-- CONNEXION FONDATEUR CACHÉE - PERSONNE NE VOIT ÇA -->
+<div class="card" id="loginFondateur">
+  <h3>👑 Connexion Fondateur</h3>
+  <input id="userFond" placeholder="Nom Fondateur">
+  <input id="passFond" type="password" placeholder="Mot de passe Fondateur">
+  <button class="btn btn2" onclick="loginFondateur()">SE CONNECTER EN TANT QUE FONDATEUR</button>
+  <p class="small">Espace privé - Fondateur uniquement</p>
+</div>
+
+<div class="card" id="fondateurDiv">
+  <h3>👑 ESPACE FONDATEUR - BIENVENUE CHEF</h3>
+  <p>Ton Solde Fondateur :</p>
+  <div class="balance" style="color:gold">1.500.000.000 LUMA</div>
+  <p>Part : 30% de 5 Milliards</p>
+  <hr>
+  <p><b>Total miné par la communauté :</b> <span id="totalMine">0</span> LUMA</p>
+  <p><b>Il reste à miner :</b> 3.500.000.000 LUMA</p>
+  <p><b>KYC :</b> En cours - Q1 2027</p>
+  <p><b>Listing :</b> Prévu Q2 2027</p>
+  <button class="btn" onclick="fermerFondateur()">FERMER ESPACE FONDATEUR</button>
+</div>
+
 <div class="card">
-<h3>🪪 KYC - Vérification d'identité</h3>
-<div class="kyc-box">
-<div style="font-size:40px">⏳</div>
-<h3>EN COURS POUR PREMIER TRIMESTRE 2027</h3>
-<p class="small">Le KYC n'est pas encore ouvert.<br><b>Ouverture : Q1 2027 (Janvier - Mars 2027)</b><br><br>Quand le KYC va s'ouvrir, tu devras importer :<br>✅ Ta photo<br>✅ Ta pièce d'identité (CNI / Passeport)<br>✅ Une photo de ton visage (selfie)</p>
-<p><span class="badge">STATUT : EN ATTENTE</span></p>
-</div>
-<h3 style="margin-top:14px">📋 Ce que tu vas préparer pour Q1 2027 :</h3>
-<p class="small">1. Ta pièce d'identité valide<br>2. Ton numéro WhatsApp vérifié<br>3. Une bonne photo de toi, claire<br>4. Ton compte LUMA actif</p>
-<h3>Formulaire KYC (Aperçu - Bientôt disponible)</h3>
-<input placeholder="Nom complet" disabled>
-<input placeholder="Numéro pièce d'identité" disabled>
-<select disabled><option>Type de pièce : CNI / Passeport</option></select>
-<input type="file" disabled>
-<p class="small">⛔ Formulaire bloqué pour le moment. Il s'ouvrira au 1er trimestre 2027.</p>
-<button class="btn btn-grey" disabled>🔒 KYC Bientôt - Q1 2027</button>
-<button class="btn btn-green" onclick="backFromInfo()">⬅️ Retour au minage</button>
-</div>
+  <h3>🔐 KYC - Vérification</h3>
+  <p>Le KYC arrive en <b>Q1 2027</b>.</p>
 </div>
 
-</div>
-<div class="flag"><div class="g"></div><div class="y"></div><div class="r"></div></div>
+<footer>LUMA NETWORK © 2026 - La monnaie qui brille 🌞<br>Bénin • Afrique • Monde</footer>
+
 <script>
-function load(k,d){try{var v=localStorage.getItem(k);if(v)return JSON.parse(v);return d}catch(e){return d}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
-var users=load("luma_users",[]);
-var current=null;
-var miningInterval=null;
-var lastPage="pageHome";
-function showPage(id){
-if(id!=="pageWhitepaper" && id!=="pageKyc") lastPage=id;
-["pageHome","pageRegister","pageLogin","pageDash","pageWhitepaper","pageKyc"].forEach(function(p){document.getElementById(p).classList.add("hidden")});
-document.getElementById(id).classList.remove("hidden");
-window.scrollTo(0,0);
+let solde = parseFloat(localStorage.getItem('luma_solde') || 0);
+document.getElementById('solde').innerText = solde.toFixed(2) + ' LUMA';
+
+function miner(){
+  let last = localStorage.getItem('luma_last');
+  let now = Date.now();
+  if(last && now - last < 24*60*60*1000){ alert('Tu as déjà miné ! Reviens dans 24h 🌞'); return; }
+  solde += 10;
+  localStorage.setItem('luma_solde', solde);
+  localStorage.setItem('luma_last', now);
+  document.getElementById('solde').innerText = solde.toFixed(2) + ' LUMA';
+  alert('Félicitations ! +10 LUMA ✨');
 }
-function backFromInfo(){ if(current) showPage("pageDash"); else showPage(lastPage); }
-function makeCode(nom){return "LUMA-"+(nom||"USER").substring(0,4).toUpperCase()+Math.floor(1000+Math.random()*9000)}
-function doRegister(){
-var nom=document.getElementById("regNom").value.trim();
-var prenom=document.getElementById("regPrenom").value.trim();
-var tel=document.getElementById("regTel").value.trim();
-var parrain=document.getElementById("regCodeParrain").value.trim().toUpperCase();
-var pass=document.getElementById("regPass").value;
-if(!nom||!prenom||!tel||!pass){alert("Remplis tout stp");return}
-for(var i=0;i<users.length;i++){if(users[i].tel===tel){alert("Ce numéro existe déjà");return}}
-var code=makeCode(nom);
-var u={nom:nom,prenom:prenom,tel:tel,pass:pass,code:code,parrain:parrain,balance:0,totalMine:0,mining:false,miningStart:0,filleuls:0};
-users.push(u);
-if(parrain){for(var j=0;j<users.length;j++){if(users[j].code===parrain){users[j].filleuls++;alert("Parrain trouvé ! Tu gagnes un bonus.");break}}}
-save("luma_users",users);
-current=u;alert("Bienvenue "+prenom+" ! Clique sur MINER maintenant.");
-showDash();startAutoMining();
+function creerCompte(){
+  let nom = document.getElementById('nom').value;
+  let tel = document.getElementById('tel').value;
+  if(!nom || !tel){ alert('Mets ton nom et ton numéro'); return; }
+  localStorage.setItem('luma_nom', nom);
+  document.getElementById('msgCompte').innerText = 'Compte créé pour ' + nom + ' ✅ Bienvenue dans LUMA !';
 }
-function doLogin(){
-var tel=document.getElementById("loginTel").value.trim();
-var pass=document.getElementById("loginPass").value;
-for(var i=0;i<users.length;i++){if(users[i].tel===tel&&users[i].pass===pass){current=users[i];showDash();startAutoMining();return}}
-alert("Numéro ou mot de passe incorrect");
+function showParrainage(){
+  let nom = localStorage.getItem('luma_nom') || 'AMI';
+  alert('Ton lien : https://lumanetwork.github.io/Luma-Network-/?ref=' + nom);
 }
-function logout(){current=null;showPage("pageHome");if(miningInterval)clearInterval(miningInterval);updateHome()}
-function showDash(){showPage("pageDash");document.getElementById("dashName").innerText=current.prenom+" "+current.nom;document.getElementById("myCode").innerText=current.code;updateDash();}
-function getVitesse(){if(!current) return 10;return 10+current.filleuls*2.5;}
-function toggleMining(){
-if(!current) return;
-if(!current.mining){current.mining=true;current.miningStart=Date.now();saveUser();alert("⛏️ Minage lancé ! Tu gagnes "+getVitesse()+" LUMA / jour. Reviens dans 24h pour réclamer.");}
-else{alert("Tu es déjà en train de miner !");}
-updateDash();startAutoMining();
+
+// --- SYSTEME FONDATEUR SECRET ---
+let clics = 0;
+function compteClicLogo(){
+  clics++;
+  if(clics === 5){
+    clics = 0;
+    document.getElementById('loginFondateur').style.display = 'block';
+    document.getElementById('loginFondateur').scrollIntoView();
+  }
+  setTimeout(()=>{clics=0}, 3000);
 }
-function claimLuma(){
-if(!current||!current.mining){alert("Lance d'abord le minage");return}
-var elapsed=(Date.now()-current.miningStart)/1000;
-var gain=elapsed*(getVitesse()/86400);
-if(elapsed<10){alert("Attends un peu, tu as déjà "+gain.toFixed(4)+" LUMA en cours.");return}
-current.balance+=gain;current.totalMine+=gain;current.mining=false;current.miningStart=0;saveUser();updateDash();
-alert("💰 Bravo ! Tu as réclamé "+gain.toFixed(4)+" LUMA ! Relance le minage.");
+
+function loginFondateur(){
+  let u = document.getElementById('userFond').value;
+  let p = document.getElementById('passFond').value;
+  // CHANGE ICI TON NOM ET TON MOT DE PASSE FONDATEUR
+  if(u === 'FONDATEUR' && p === 'LUMA2026'){
+    document.getElementById('loginFondateur').style.display = 'none';
+    document.getElementById('fondateurDiv').style.display = 'block';
+    document.getElementById('fondateurDiv').scrollIntoView();
+    document.getElementById('totalMine').innerText = solde.toFixed(0);
+  } else {
+    alert('Identifiants Fondateur incorrects');
+  }
 }
-function saveUser(){for(var i=0;i<users.length;i++){if(users[i].tel===current.tel){users[i]=current;break}}save("luma_users",users);}
-function startAutoMining(){if(miningInterval)clearInterval(miningInterval);miningInterval=setInterval(function(){if(!current) return;updateDash();},1000);}
-function updateDash(){
-if(!current) return;
-var vitesse=getVitesse();
-document.getElementById("dashVitesse").innerText=vitesse+" LUMA / jour";
-document.getElementById("statFilleuls").innerText=current.filleuls;
-document.getElementById("statBonus").innerText=(current.filleuls*2.5)+" LUMA";
-document.getElementById("statTotalMine").innerText=current.totalMine.toFixed(2);
-var enCours=0;var pct=0;
-if(current.mining){
-var elapsed=(Date.now()-current.miningStart)/1000;
-enCours=elapsed*(vitesse/86400);
-pct=Math.min(100,(elapsed/86400)*100);
-var reste=86400-elapsed;var h=Math.floor(reste/3600);var m=Math.floor((reste%3600)/60);var s=Math.floor(reste%60);
-document.getElementById("mineTimer").innerText="Minage en cours : +"+enCours.toFixed(4)+" LUMA - Reste "+h+"h "+m+"m "+s+"s";
-document.getElementById("mineBtnText").innerText="⛏️ EN COURS";document.getElementById("mineBtn").classList.add("mining");
-}else{document.getElementById("mineTimer").innerText="Prêt à miner - Clique sur MINER";document.getElementById("mineBtnText").innerText="⛏️ MINER";document.getElementById("mineBtn").classList.remove("mining");}
-document.getElementById("dashBalance").innerText=(current.balance+enCours).toFixed(4);
-document.getElementById("mineProgress").style.width=pct+"%";
-renderLeaderboard();
+function fermerFondateur(){
+  document.getElementById('fondateurDiv').style.display = 'none';
+  document.getElementById('loginFondateur').style.display = 'none';
 }
-function copyCode(){var t=document.getElementById("myCode").innerText;navigator.clipboard.writeText("Rejoins LUMA Network avec mon code : "+t+" - Mine 10 LUMA / jour gratuitement !");alert("Code copié ! Partage-le sur WhatsApp.");}
-function renderLeaderboard(){
-var lb=document.getElementById("leaderboard");
-var sorted=users.slice().sort(function(a,b){return b.totalMine-a.totalMine}).slice(0,5);
-var h="";if(sorted.length===0)h="<p class='small'>Pas encore de mineurs.</p>";
-for(var i=0;i<sorted.length;i++){h+="<p><b>#"+(i+1)+" "+sorted[i].prenom+" "+sorted[i].nom+"</b> - "+sorted[i].totalMine.toFixed(2)+" LUMA - "+sorted[i].filleuls+" filleuls</p>";}
-lb.innerHTML=h;
-}
-function updateHome(){document.getElementById("homeMineurs").innerText=users.length;renderLeaderboard();}
-updateHome();
 </script>
 </body>
 </html>
